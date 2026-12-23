@@ -4,9 +4,7 @@
 
 ## Скачать готовую версию
 
-Откройте раздел **Deploy → Releases** проекта в GitLab, скачайте
-`GammaToggle-win-x64.exe` из последнего релиза и запустите. Это автономная сборка
-для Windows 10/11 x64: устанавливать .NET не нужно.
+Скачайте `GammaToggle-win-x64.exe` из [последнего релиза на GitHub](https://github.com/MaxNagibator/GammaToogle/releases/latest) и запустите. Это автономная сборка для Windows 10/11 x64. Устанавливать .NET не нужно.
 
 Windows SmartScreen может показать предупреждение для неподписанного приложения.
 Проверить происхождение файла можно по релизу и исходному коду в этом репозитории.
@@ -20,14 +18,14 @@ Windows SmartScreen может показать предупреждение д�
 Скрипт собирает приложение, запускает его и добавляет ярлык в автозагрузку Windows.
 Чтобы не добавлять автозапуск: `Install.ps1 -NoAutoStart`.
 
-## Выпуск новой версии в GitLab
+## Выпуск новой версии на GitHub
 
-Pipeline проверяет сборку при каждом push. Git-тег формата `v1.0.0` дополнительно
-загружает автономный EXE в Package Registry и создаёт GitLab Release:
+Обновите `Version` в `GammaToggle.csproj`, отправьте коммит на GitHub и
+запушьте тег с той же версией. GitHub Actions соберёт EXE и прикрепит его к релизу.
 
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.0.0.0
+git push origin v1.0.0.0
 ```
 
 ## Управление
